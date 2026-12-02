@@ -1,4 +1,3 @@
-import itertools
 import re
 from typing import Dict
 
@@ -89,40 +88,27 @@ class CalcNode:
         return not self.__eq__(other)
 
     def __str__(self, depth=0):
-        opens = []  # Position list of open brackets
-        cands = []
-        original_formula = self.to_string_strictly()
-        for i, c in enumerate(original_formula):
-            if c == '(':
-                opens.append(i)
-            elif c == ')':
-                assert len(opens) > 0
-                cands.append((opens[-1], i))
-                opens.pop()
-        pass
+        """Preserve grouping without evaluating arbitrary variable assignments."""
+        if not self.is_operator_node():
+            return str(self.content)
+        symbol = _operator_to_string(self.operator)
+        precedence = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
 
-        values_for_identity_check = [3, 14, 15, 92]
+        def format_child(child, is_right):
+            text = str(child)
+            if not child.is_operator_node():
+                if symbol == '^' and child.is_constant_node() and child.content < 0:
+                    return '(' + text + ')'
+                return text
+            child_symbol = _operator_to_string(child.operator)
+            parentheses = precedence[child_symbol] < precedence[symbol]
+            if precedence[child_symbol] == precedence[symbol]:
+                # Integer division and floating-point values from powers make
+                # reassociation unsafe, even for addition and multiplication.
+                parentheses = not is_right if symbol == '^' else is_right
+            return '(' + text + ')' if parentheses else text
 
-        def likely_identical(formula: str):
-            node = CalcNode.parse(formula)
-            vars = node.get_all_variables()
-            for combination in itertools.product(values_for_identity_check, repeat=len(vars)):
-                val_dict = dict(zip(vars, list(combination)))
-                if self.evaluate(val_dict) != node.evaluate(val_dict):
-                    return False
-            return True
-
-        # Remove parentheses greedy
-        res_formula = list(original_formula)
-        for op, cl in cands:
-            tmp = res_formula.copy()
-            tmp[op] = ''
-            tmp[cl] = ''
-            if likely_identical("".join(tmp)):
-                res_formula = tmp
-        simplified_form = "".join(res_formula)
-
-        return simplified_form
+        return format_child(self.lch, False) + symbol + format_child(self.rch, True)
 
     def get_all_variables(self):
         if self.is_operator_node():
