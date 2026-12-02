@@ -34,7 +34,7 @@ def run_program(exec_file: str, input_file: str, timeout_sec: float, args=None, 
     if args is None:
         args = []
     try:
-        elapsed_sec = -time.time()
+        elapsed_sec = -time.monotonic()
         proc = subprocess.run(
             exec_file.split(" ") + args, stdin=open(input_file, 'r'), universal_newlines=True, timeout=timeout_sec,
             stdout=subprocess.PIPE,
@@ -47,7 +47,7 @@ def run_program(exec_file: str, input_file: str, timeout_sec: float, args=None, 
         else:
             code = ExecStatus.RE
 
-        elapsed_sec += time.time()
+        elapsed_sec += time.monotonic()
         return ExecResult(code, proc.stdout, proc.stderr, elapsed_sec=elapsed_sec)
     except subprocess.TimeoutExpired as e:
         return ExecResult(ExecStatus.TLE, e.stdout or "", e.stderr or "")
