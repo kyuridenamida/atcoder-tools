@@ -29,7 +29,7 @@ class TestConfigLifecycle(unittest.TestCase):
         self.addCleanup(shutil.rmtree, directory, ignore_errors=True)
         return GZipController(directory, str(self.archive), 'test_data')
 
-    def run_config_test(self, method):
+    def run_config_case(self, method):
         result = unittest.TestResult()
         config_tests.TestConfig(method).run(result)
         return result
@@ -37,14 +37,14 @@ class TestConfigLifecycle(unittest.TestCase):
     def test_plain_configuration_does_not_require_prediction_fixtures(self):
         with patch.object(config_tests, 'make_tst_data_controller',
                           side_effect=FileNotFoundError('prediction archive unavailable')):
-            result = self.run_config_test('test_load_code_style_config')
+            result = self.run_config_case('test_load_code_style_config')
         self.assertTrue(result.wasSuccessful(),
                         result.errors + result.failures)
 
     def test_configuration_restores_the_previous_working_directory(self):
         previous = os.getcwd()
         with patch.object(config_tests, 'make_tst_data_controller', self.controller):
-            result = self.run_config_test('test_load_config')
+            result = self.run_config_case('test_load_config')
         self.assertTrue(result.wasSuccessful(),
                         result.errors + result.failures)
         self.assertEqual(previous, os.getcwd())
@@ -53,7 +53,7 @@ class TestConfigLifecycle(unittest.TestCase):
         with patch.object(config_tests, 'make_tst_data_controller', self.controller):
             with patch.object(config_tests.FormatPredictionTestRunner, 'run',
                               side_effect=RuntimeError('prediction failed')):
-                result = self.run_config_test('test_custom_codegen_toml')
+                result = self.run_config_case('test_custom_codegen_toml')
         self.assertEqual(1, len(result.errors))
         self.assertIn('prediction failed', result.errors[0][1])
         self.assertEqual(1, len(self.created_directories))
