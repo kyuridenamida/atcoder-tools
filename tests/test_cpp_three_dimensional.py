@@ -51,7 +51,7 @@ class TestCppThreeDimensional(unittest.TestCase):
             compiled = subprocess.run([CPP_COMPILER, '-std=c++17', str(path), '-o', str(executable)],
                                       capture_output=True, text=True, timeout=60)
             self.assertEqual(0, compiled.returncode, compiled.stderr)
-            for depth, height, width in [(2, 2, 2), (0, 2, 3), (2, 0, 3), (2, 3, 0), (1, 1, 1)]:
+            for depth, height, width in [(2, 2, 2), (1, 2, 3), (0, 2, 3), (2, 0, 3), (2, 3, 0), (1, 1, 1)]:
                 count = depth * height * width
                 values = iter(words[:count])
                 expected = [f'{depth} {height} {width}']
