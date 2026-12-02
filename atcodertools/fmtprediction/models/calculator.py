@@ -97,7 +97,7 @@ class CalcNode:
         def format_child(child, is_right):
             text = str(child)
             if not child.is_operator_node():
-                if symbol == '^' and child.is_constant_node() and child.content < 0:
+                if child.is_constant_node() and child.content < 0 and (symbol == '^' or is_right):
                     return '(' + text + ')'
                 return text
             child_symbol = _operator_to_string(child.operator)

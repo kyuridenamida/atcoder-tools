@@ -39,6 +39,15 @@ class TestCalculatorFormatting(unittest.TestCase):
                 index.max_index = CalcNode.parse(formula)
                 self.assertEqual(expected, index.get_length().evaluate(values))
 
+    def test_negative_operands_remain_separate_from_binary_operators(self):
+        for formula, expected in [('N+(-1)', 2), ('N-(-1)', 4),
+                                  ('N*(-1)', -3), ('N/(-1)', -3)]:
+            with self.subTest(formula=formula):
+                printed = str(CalcNode.parse(formula))
+                self.assertEqual(formula, printed)
+                self.assertEqual(expected, CalcNode.parse(
+                    printed).evaluate({'N': 3}))
+
     def test_different_integer_formulas_do_not_compare_equal(self):
         self.assertNotEqual(CalcNode.parse('1+N*(M/10000)'),
                             CalcNode.parse('1+N*M/10000'))
