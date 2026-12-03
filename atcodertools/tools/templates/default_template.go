@@ -4,7 +4,9 @@ package main
 import (
 	"bufio"
 	"os"
+{% if numeric_input %}
 	"strconv"
+{% endif %}
 )
 {% endif %}
 {% if mod or yes_str or no_str %}
