@@ -1,3 +1,4 @@
+import copy
 import re
 from typing import Dict, List
 
@@ -43,6 +44,7 @@ from atcodertools.fmtprediction.tokenize_format import (
 
 
 MAX_SAMPLE_CASE_COUNT = 100000
+_INLINE_MATH_DELIMITER = re.compile(r"(?<!\\)\\([()])")
 
 
 class NoPredictionResultError(Exception):
@@ -1207,7 +1209,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1237,34 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+def _unwrap_inline_math(text: str) -> str:
+    parts = _INLINE_MATH_DELIMITER.split(text)
+    delimiters = parts[1::2]
+    if delimiters != ['(', ')'] * (len(delimiters) // 2):
+        return text
+    # Keep variables in adjacent math spans from becoming a single name.
+    return ' '.join(parts[::2])
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError as error:
+        if not content.get_samples():
+            raise
+        text = content.get_input_format()
+        blocks = content.get_input_format_blocks()
+        normalized_text = _unwrap_inline_math(text) if text else text
+        normalized_blocks = [_unwrap_inline_math(block) for block in blocks]
+        if normalized_text == text and normalized_blocks == blocks:
+            raise
+
+        normalized = copy.copy(content)
+        normalized.input_format_text = normalized_text
+        normalized.input_format_blocks = normalized_blocks
+        try:
+            return _predict_format(normalized)
+        except MultiplePredictionResultsError:
+            raise error from None
