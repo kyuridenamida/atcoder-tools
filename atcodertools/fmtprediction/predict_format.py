@@ -4,6 +4,7 @@ from typing import Dict, List
 from atcodertools.client.models.problem_content import (
     ProblemContent,
 )
+from atcodertools.fmtprediction.fixed_index_segments import normalize_fixed_index_segments
 from atcodertools.fmtprediction.models.calculator import (
     EvaluateError,
 )
@@ -1074,6 +1075,9 @@ def _predict_single_case(
         )
 
     if not output_candidates:
+        normalized = normalize_fixed_index_segments(_normalize_layout_tex_commands(input_format))
+        if normalized is not None:
+            return _predict_single_case(ProblemContent(normalized, samples))
         raise NoPredictionResultError
 
     return output_candidates[0]
