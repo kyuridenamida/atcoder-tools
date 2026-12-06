@@ -22,7 +22,7 @@ KeioPC2025-E                             OK                   [(Singular: N),(Si
 KeioPC2025-F                             OK                   [(Singular: N)] [('N', <class 'int'>)]
 KeioPC2025-G                             OK                   [(Singular: N),(Parallel: X | 1 to N),(Parallel: A | 1 to N),(Parallel: B | 1 to N)] [('N', <class 'int'>), ('X', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
 KeioPC2025-H                             OK                   [(Singular: N),(Singular: M),(Parallel: u,v,A | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>), ('A', <class 'int'>)]
-KeioPC2025-I                             No result
+KeioPC2025-I                             OK                   [(Singular: N),(Singular: M),(Parallel: u,v | 1 to M),(Singular: S)] [('N', <class 'int'>), ('M', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>), ('S', <class 'str'>)]
 KeioPC2025-J                             OK                   [(Singular: N),(Parallel: u,v | 1 to N),(Parallel: A | 1 to N),(Parallel: B | 1 to N)] [('N', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
 KeioPC2025-K                             OK                   [(Singular: N),(Singular: K)] [('N', <class 'int'>), ('K', <class 'int'>)]
 KeioPC2025-L                             OK                   [(Singular: N),(Singular: M),(Singular: P)] [('N', <class 'int'>), ('M', <class 'int'>), ('P', <class 'int'>)]
@@ -4562,7 +4562,7 @@ atc002-C                                 No result
 atcoder13live-A                          No result
 autumn_fest-A                            No result
 autumn_fest-B                            No result
-autumn_fest-C                            No result
+autumn_fest-C                            OK                   [(Singular: N),(Parallel: X | 1 to N)] [('N', <class 'int'>), ('X', <class 'int'>)]
 autumn_fest-D                            OK                   [(Singular: n),(Singular: M)] [('n', <class 'int'>), ('M', <class 'int'>)]
 autumn_fest-E                            OK                   [(Singular: N),(Parallel: x,y | 0 to N-1)] [('N', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>)]
 autumn_fest-H                            OK                   [(Singular: N),(Singular: D),(Parallel: left,right | 1 to N)] [('N', <class 'int'>), ('D', <class 'int'>), ('left', <class 'int'>), ('right', <class 'int'>)]
@@ -5834,7 +5834,7 @@ kupc2012-D                               OK                   [(Singular: N),(Si
 kupc2012-F                               OK                   [(Singular: N),(Singular: Q),(Parallel: w,t,x | 1 to N),(Parallel: y | 1 to Q)] [('N', <class 'int'>), ('Q', <class 'int'>), ('w', <class 'int'>), ('t', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>)]
 kupc2012-G                               OK                   [(Singular: N),(Singular: R),(Parallel: x,y | 1 to N)] [('N', <class 'int'>), ('R', <class 'float'>), ('x', <class 'float'>), ('y', <class 'float'>)]
 kupc2012-I                               No result
-kupc2012-J                               No result
+kupc2012-J                               OK                   [(Singular: N),(Parallel: w | 1 to N)] [('N', <class 'int'>), ('w', <class 'int'>)]
 kupc2012-K                               OK                   [(Singular: N),(Singular: M),(Singular: Q),(Parallel: f,t,p | 1 to M),(Parallel: a,b | 1 to Q)] [('N', <class 'int'>), ('M', <class 'int'>), ('Q', <class 'int'>), ('f', <class 'int'>), ('t', <class 'int'>), ('p', <class 'int'>), ('a', <class 'int'>), ('b', <class 'int'>)]
 kupc2012pr-A                             OK                   [(Singular: m),(Singular: n)] [('m', <class 'int'>), ('n', <class 'int'>)]
 kupc2012pr-B                             OK                   [(Singular: N),(Singular: K),(Parallel: a | 1 to N)] [('N', <class 'int'>), ('K', <class 'int'>), ('a', <class 'int'>)]
@@ -6808,8 +6808,8 @@ qupc2018-J                               OK                   [(Singular: S),(Si
 rcl-contest-2020-final-B                 OK                   [(Singular: N),(Singular: P),(Singular: M),(Parallel: row | 0 to N-1),(Parallel: sheets | 0 to N-1)] [('N', <class 'int'>), ('P', <class 'int'>), ('M', <class 'int'>), ('row', <class 'str'>), ('sheets', <class 'str'>)]
 rcl-contest-2020-final-open-B            OK                   [(Singular: N),(Singular: P),(Singular: M),(Parallel: row | 0 to N-1),(Parallel: sheets | 0 to N-1)] [('N', <class 'int'>), ('P', <class 'int'>), ('M', <class 'int'>), ('row', <class 'str'>), ('sheets', <class 'str'>)]
 rcl-contest-2020-qual-A                  No result
-rcl-contest-2020-qual-B                  No result
-rcl-contest-2021-A                       No result
+rcl-contest-2020-qual-B                  OK                   [(Singular: N),(Singular: M),(TwoDimensional: A)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>)]
+rcl-contest-2021-A                       OK                   [(Singular: N),(Singular: M),(Singular: K),(Parallel: A | 0 to N-1)] [('N', <class 'int'>), ('M', <class 'int'>), ('K', <class 'int'>), ('A', <class 'int'>)]
 rcl-contest-2021-long-A                  No result
 rco-contest-2017-final-A                 No result
 rco-contest-2017-final-B                 OK                   [(Singular: H),(Singular: W),(Singular: K),(Singular: T),(Parallel: A,B,C,D | 1 to K)] [('H', <class 'int'>), ('W', <class 'int'>), ('K', <class 'int'>), ('T', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>), ('D', <class 'int'>)]
@@ -6828,7 +6828,7 @@ rco-contest-2019-final-B                 OK                   [(Singular: N),(Si
 rco-contest-2019-final-open-A            No result
 rco-contest-2019-final-open-B            OK                   [(Singular: N),(Singular: M),(TwoDimensional: c)] [('N', <class 'int'>), ('M', <class 'int'>), ('c', <class 'int'>)]
 rco-contest-2019-qual-A                  No result
-rco-contest-2019-qual-B                  No result
+rco-contest-2019-qual-B                  OK                   [(Singular: N),(Singular: M),(TwoDimensional: A)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>)]
 s8pc-1-A                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
 s8pc-1-B                                 OK                   [(Singular: H),(Singular: W),(Singular: N),(Parallel: X,Y | 1 to N)] [('H', <class 'int'>), ('W', <class 'int'>), ('N', <class 'int'>), ('X', <class 'int'>), ('Y', <class 'int'>)]
 s8pc-1-C                                 OK                   [(Singular: N),(Singular: K),(Parallel: D | 1 to N),(Parallel: X,Y | 1 to K)] [('N', <class 'int'>), ('K', <class 'int'>), ('D', <class 'int'>), ('X', <class 'int'>), ('Y', <class 'int'>)]

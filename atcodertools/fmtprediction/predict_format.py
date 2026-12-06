@@ -31,6 +31,7 @@ from atcodertools.fmtprediction.predict_types import (
     merge_type_dicts,
     predict_types,
 )
+from atcodertools.fmtprediction.tex_layout_spacing import tex_layout_spacing_view
 from atcodertools.fmtprediction.token_manager import TokenManager
 from atcodertools.fmtprediction.tokenize_format import (
     NoFormatFoundError,
@@ -1220,7 +1221,16 @@ def predict_format(
             content
         )
     except NoMultiCaseFormatFoundError:
-        return _predict_single_case(content)
+        try:
+            return _predict_single_case(content)
+        except NoPredictionResultError as error:
+            normalized = tex_layout_spacing_view(content)
+            if normalized is None:
+                raise
+            try:
+                return _predict_single_case(normalized)
+            except (NoPredictionResultError, MultiplePredictionResultsError):
+                raise error from None
     except MultipleMultiCaseFormatsError as error:
         raise MultiplePredictionResultsError(
             error.candidates
