@@ -4,6 +4,7 @@ from typing import Dict, List
 from atcodertools.client.models.problem_content import (
     ProblemContent,
 )
+from atcodertools.fmtprediction.explicit_scalar_layout import predict_explicit_scalar_layout
 from atcodertools.fmtprediction.models.calculator import (
     EvaluateError,
 )
@@ -1220,7 +1221,13 @@ def predict_format(
             content
         )
     except NoMultiCaseFormatFoundError:
-        return _predict_single_case(content)
+        try:
+            return _predict_single_case(content)
+        except (NoPredictionResultError, MultiplePredictionResultsError):
+            result = predict_explicit_scalar_layout(content)
+            if result is not None:
+                return result
+            raise
     except MultipleMultiCaseFormatsError as error:
         raise MultiplePredictionResultsError(
             error.candidates
