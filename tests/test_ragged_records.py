@@ -57,7 +57,8 @@ class TestRaggedRecords(unittest.TestCase):
             template.write_text("print('custom')\n")
             with mock.patch.dict(sys.modules):
                 sys.modules.pop("code_generator", None)
-                custom_generator = CodeStyleConfig(code_generator_file=str(module))
+                custom_generator = CodeStyleConfig(
+                    code_generator_file=str(module))
             for style in (CodeStyleConfig(lang="java"), CodeStyleConfig(code_generator_toml=str(toml)),
                           custom_generator, CodeStyleConfig(template_file=str(template))):
                 with self.assertRaises(NoPredictionResultError):
