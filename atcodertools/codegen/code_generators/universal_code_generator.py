@@ -14,6 +14,7 @@ from atcodertools.fmtprediction.models.format import (
 )
 from atcodertools.fmtprediction.models.type import Type
 from atcodertools.fmtprediction.models.variable import Variable
+from atcodertools.fmtprediction.record_layout import RecordPattern
 from pathlib import Path
 import toml
 
@@ -385,9 +386,9 @@ class UniversalCodeGenerator():
             kind = self._get_variable_kind(var)
             return self.info["declare_and_allocate"][kind].format(**kwd)
 
-    def _input_code_for_var(self, var: Variable) -> str:
+    def _input_code_for_var(self, var: Variable, name: Optional[str] = None) -> str:
         kwd = self._get_format_keywords(var)
-        kwd["name"] = self._get_var_name(var)
+        kwd["name"] = name if name is not None else self._get_var_name(var)
         return self.info["input"][var.type.value].format(**kwd)
 
     def _get_var_name(self, var: Variable):
@@ -446,11 +447,57 @@ class UniversalCodeGenerator():
         self._append_declaration_and_allocation(lines, pattern, global_mode)
         self._append(lines, self._input_code_for_var(var))
 
+    def _render_records(self, pattern: RecordPattern, global_mode):
+        lines = []
+        lang = self._config.lang.name
+        variables = {var.name: var for var in pattern.all_vars()}
+        names = {var.name.casefold() for var in self._format.all_vars()}
+        index = "recordIndex"
+        item = "itemIndex"
+        while index.casefold() in names:
+            index += "Index"
+        while item.casefold() in names:
+            item += "Index"
+
+        def append(code, indent=0):
+            self._append(lines, code, indent)
+
+        def read(name, indent, inner=False):
+            cell = f"{name}[{index}]" + (f"[{item}]" if inner else "")
+            append(self._input_code_for_var(variables[name], cell), indent)
+
+        loop = self.info["loop"]
+        for var in variables.values():
+            if lang == "python" and var.dim_num() == 2:
+                append(f"{var.name} = [[] for _ in range({pattern.count})]")
+            elif global_mode:
+                append(self._generate_allocation(var))
+            else:
+                append(self._generate_declaration_and_allocation(var))
+
+        append(loop["header"].format(loop_var=index, length=pattern.count))
+        body = pattern.body
+        for name in variables:
+            if name != body.values:
+                read(name, 1)
+        length = f"{body.length}[{index}]"
+        keywords = self._get_format_keywords(variables[body.values])
+        keywords.update(name=f"{body.values}[{index}]", length=length)
+        append(self.info["allocate"]["seq"].format(**keywords), 1)
+        append(loop["header"].format(loop_var=item, length=length), 1)
+        read(body.values, 2, inner=True)
+        append(loop["footer"].format(), 1)
+        append(loop["footer"].format())
+        return lines
+
     def _render_pattern(
         self,
         pattern: Pattern,
         global_mode,
     ):
+        if isinstance(pattern, RecordPattern):
+            return self._render_records(pattern, global_mode)
+
         lines = []
         representative_var = (
             pattern.all_vars()[0]
