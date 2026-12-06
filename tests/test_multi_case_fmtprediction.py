@@ -74,6 +74,45 @@ A_1 A_2 ... A_N</pre>
 
 
 class TestMultiCaseFormatPrediction(unittest.TestCase):
+    def test_decorated_wrapper_uses_existing_case_format(self):
+        for layout in (
+            "T\n\\text{testcase} _ 1\n\\ldots\n\\text{testcase} _ T",
+            "T\n\\textrm{case}_1\n\\textrm{case}_2\n\u200b\\vdots\n\\textrm{case}_T",
+            "T\n\\rm case_1\n\\hspace{9pt}\\vdots\n\\rm case_T",
+        ):
+            with self.subTest(layout=layout):
+                content = ProblemContent(
+                    layout, [Sample("2\n5\n9\n", "")],
+                    input_format_blocks=[layout, "X"],
+                )
+                result = predict_multi_case_format(content)
+                self.assertEqual("T", result.case_count_var)
+                self.assertEqual(
+                    ["X"], [v.name for v in result.case_format.all_vars()])
+
+    def test_decorated_wrapper_requires_matching_labels_and_endpoints(self):
+        for layout in (
+            "T\n\\textrm{case}_1\n\\ldots\n\\textrm{testcase}_T",
+            "T\n\\textrm{case}_2\n\\ldots\n\\textrm{case}_T",
+            "T\n\\textrm{case}_1\n\\ldots\n\\textrm{case}_N",
+        ):
+            with self.subTest(layout=layout):
+                content = ProblemContent(
+                    layout, [Sample("2\n5\n9\n", "")],
+                    input_format_blocks=[layout, "X"],
+                )
+                with self.assertRaises(NoMultiCaseFormatFoundError):
+                    predict_multi_case_format(content)
+
+    def test_decorated_wrapper_defers_power_bounds(self):
+        layout = "T\n\\textrm{case}_1\n\\ldots\n\\textrm{case}_T"
+        content = ProblemContent(
+            layout, [Sample("1\n2\n1 2 3 4\n", "")],
+            input_format_blocks=[layout, "N\nA_1 \\cdots A_{2^N}"],
+        )
+        with self.assertRaises(NoMultiCaseFormatFoundError):
+            predict_multi_case_format(content)
+
     def test_split_layout(self):
         content = ProblemContent(
             input_format_text="T\n",
