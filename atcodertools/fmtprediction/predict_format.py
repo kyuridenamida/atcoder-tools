@@ -1,9 +1,11 @@
 import re
+from copy import copy
 from typing import Dict, List
 
 from atcodertools.client.models.problem_content import (
     ProblemContent,
 )
+from atcodertools.fmtprediction.bracket_indices import normalize_bracket_indices
 from atcodertools.fmtprediction.models.calculator import (
     EvaluateError,
 )
@@ -1207,7 +1209,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1237,26 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+def _notation_view(content: ProblemContent):
+    blocks = content.get_input_format_blocks()
+    if len(blocks) != 1:
+        return None
+    layout = normalize_bracket_indices(blocks[0])
+    if layout is None or layout == blocks[0]:
+        return None
+    alternative = copy(content)
+    alternative.input_format_text = layout
+    alternative.input_format_blocks = [layout]
+    return alternative
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError:
+        alternative = _notation_view(content)
+        if alternative is None:
+            raise
+        return _predict_format(alternative)
