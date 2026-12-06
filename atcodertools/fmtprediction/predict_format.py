@@ -4,6 +4,7 @@ from typing import Dict, List
 from atcodertools.client.models.problem_content import (
     ProblemContent,
 )
+from atcodertools.fmtprediction.formatted_labels import formatted_label_view
 from atcodertools.fmtprediction.models.calculator import (
     EvaluateError,
 )
@@ -1207,7 +1208,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1236,13 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError:
+        alternative = formatted_label_view(content)
+        if alternative is None:
+            raise
+        return _predict_format(alternative)
