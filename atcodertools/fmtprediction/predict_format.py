@@ -1,4 +1,5 @@
 import re
+from copy import copy
 from typing import Dict, List
 
 from atcodertools.client.models.problem_content import (
@@ -1207,7 +1208,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1236,39 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+_INDEXED_PRIME = re.compile(
+    r"(?<![A-Za-z0-9_\\])([A-Za-z]+)(?:'(_(?:[0-9]+|[A-Za-z]|\{[A-Za-z0-9]+\}))"
+    r"|(_(?:[0-9]+|[A-Za-z]|\{[A-Za-z0-9]+\}))')(?![A-Za-z0-9_'])"
+)
+
+
+def _normalize_indexed_primes(content: ProblemContent):
+    blocks = content.get_input_format_blocks()
+    source = "\n".join(blocks)
+    aliases = {
+        m[1].casefold() + "prime" for m in _INDEXED_PRIME.finditer(source)}
+    names = re.findall(r"[A-Za-z]+[A-Za-z0-9]*", source)
+    if not aliases or aliases.intersection(name.casefold() for name in names):
+        return content
+
+    def normalize(layout):
+        return _INDEXED_PRIME.sub(
+            lambda m: m[1] + "Prime" + (m[2] or m[3]), layout
+        )
+
+    alternative = copy(content)
+    alternative.input_format_text = normalize(content.get_input_format())
+    alternative.input_format_blocks = [normalize(block) for block in blocks]
+    return alternative
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError:
+        alternative = _normalize_indexed_primes(content)
+        if alternative is content:
+            raise
+        return _predict_format(alternative)
