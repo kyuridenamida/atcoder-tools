@@ -2449,7 +2449,7 @@ abc397-A                                 OK                   [(Singular: X)] [(
 abc397-B                                 OK                   [(Singular: S)] [('S', <class 'str'>)]
 abc397-C                                 OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>)]
 abc397-D                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
-abc397-E                                 No result
+abc397-E                                 OK                   [(Singular: N),(Singular: K),(Parallel: u,v | 1 to N*K-1)] [('N', <class 'int'>), ('K', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>)]
 abc397-F                                 OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>)]
 abc397-G                                 OK                   [(Singular: N),(Singular: M),(Singular: K),(Parallel: u,v | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('K', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>)]
 abc398-A                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
@@ -4210,7 +4210,7 @@ arc161-B                                 OK                   [(Singular: T),(Pa
 arc161-C                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Parallel: A,B | 1 to N-1),(Singular: S)]] [('T', <class 'int'>)]
 arc161-D                                 OK                   [(Singular: N),(Singular: D)] [('N', <class 'int'>), ('D', <class 'int'>)]
 arc161-E                                 No result
-arc161-F                                 No result
+arc161-F                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Singular: D),(Parallel: A,B | 1 to D*N)]] [('T', <class 'int'>)]
 arc162-A                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Parallel: P | 1 to N)]] [('T', <class 'int'>)]
 arc162-B                                 OK                   [(Singular: N),(Parallel: P | 1 to N)] [('N', <class 'int'>), ('P', <class 'int'>)]
 arc162-C                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Singular: K),(Parallel: P | 2 to N),(Parallel: A | 1 to N)]] [('T', <class 'int'>)]
@@ -4440,7 +4440,7 @@ arc203-C                                 OK                   [RepeatedCase: pre
 arc203-D                                 OK                   [(Singular: N),(Parallel: A | 1 to N),(Singular: Q),(Parallel: i | 1 to Q)] [('N', <class 'int'>), ('A', <class 'int'>), ('Q', <class 'int'>), ('i', <class 'int'>)]
 arc203-E                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: H),(Singular: W),(Singular: L),(Singular: N),(Singular: M),(Singular: r),(Singular: c)]] [('T', <class 'int'>)]
 arc204-A                                 OK                   [(Singular: N),(Singular: L),(Singular: R),(Parallel: A | 1 to N),(Parallel: B | 1 to N)] [('N', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
-arc204-B                                 No result
+arc204-B                                 OK                   [(Singular: N),(Singular: K),(Parallel: P | 1 to N*K)] [('N', <class 'int'>), ('K', <class 'int'>), ('P', <class 'int'>)]
 arc204-C                                 No result
 arc204-D                                 OK                   [(Singular: N),(Singular: L),(Singular: R)] [('N', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>)]
 arc205-A                                 OK                   [(Singular: N),(Singular: Q),(Parallel: S | 1 to N),(Parallel: U,D,L,R | 1 to Q)] [('N', <class 'int'>), ('Q', <class 'int'>), ('S', <class 'str'>), ('U', <class 'int'>), ('D', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>)]
