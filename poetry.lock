@@ -800,14 +800,14 @@ files = [
 
 [[package]]
 name = "pynose"
-version = "1.5.5"
+version = "1.5.6"
 description = "pynose fixes nose to extend unittest and make testing easier"
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
 files = [
-    {file = "pynose-1.5.5-py3-none-any.whl", hash = "sha256:673751d53fcfc79b1e48c14f36c7a24779ad43676eeb85736934de6a2b3d8ec8"},
-    {file = "pynose-1.5.5.tar.gz", hash = "sha256:81da4e26473f98dd37497248eef4352d3221d1d56edf874a00c6bdda6daf7f49"},
+    {file = "pynose-1.5.6-py3-none-any.whl", hash = "sha256:06cd733fd09c57ea7391a191b05f87b4b019ce37559dae125c783294988101c8"},
+    {file = "pynose-1.5.6.tar.gz", hash = "sha256:7b017c59d6dd6236b58ba051e015d29e44d1321cf41e6132cfcbad42209c586a"},
 ]
 
 [[package]]
