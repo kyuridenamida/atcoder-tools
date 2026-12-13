@@ -1,4 +1,5 @@
 from typing import List, Tuple, Optional
+import copy
 
 from bs4 import BeautifulSoup
 
@@ -13,6 +14,14 @@ def remove_non_jp_characters(content):
 
 def normalize(content: str) -> str:
     return content.strip().replace('\r', '') + "\n"
+
+
+def pre_text(tag) -> str:
+    # BRs carry line boundaries; inline formatting tags carry none.
+    tag = copy.deepcopy(tag)
+    for line_break in tag.find_all('br'):
+        line_break.replace_with('\n')
+    return tag.get_text()
 
 
 def normalize_context(content: str) -> str:
@@ -141,8 +150,8 @@ class ProblemContent:
         try:
             samples = [
                 Sample(
-                    normalize(input_tag.text),
-                    normalize(output_tag.text),
+                    normalize(pre_text(input_tag)),
+                    normalize(pre_text(output_tag)),
                 )
                 for input_tag, output_tag
                 in zip(input_tags, output_tags)
@@ -152,7 +161,7 @@ class ProblemContent:
                 raise InputFormatDetectionError
 
             input_format_blocks = [
-                normalize(input_format_tag.text)
+                normalize(pre_text(input_format_tag))
                 for input_format_tag in input_format_tags
             ]
         except AttributeError:
