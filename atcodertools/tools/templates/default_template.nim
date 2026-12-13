@@ -1,8 +1,12 @@
 import sequtils
-proc scanf(formatstr: cstring){.header: "<stdio.h>", varargs.}
+proc scanf(formatstr: cstring): cint {.header: "<stdio.h>", varargs.}
 proc getchar(): char {.header: "<stdio.h>", varargs.}
-proc nextInt(): int = scanf("%lld",addr result)
-proc nextFloat(): float = scanf("%lf",addr result)
+proc nextInt(): int =
+  if scanf("%lld",addr result) != 1:
+    raise newException(IOError, "invalid integer input")
+proc nextFloat(): float =
+  if scanf("%lf",addr result) != 1:
+    raise newException(IOError, "invalid float input")
 proc nextString(): string =
   var get = false
   result = ""
