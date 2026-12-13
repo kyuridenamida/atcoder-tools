@@ -13,7 +13,7 @@ from colorama import Fore
 from atcodertools.client.atcoder import AtCoderClient, Contest, LoginError, PageNotFoundError
 from atcodertools.client.models.problem import Problem
 from atcodertools.client.models.problem_content import InputFormatDetectionError, SampleDetectionError
-from atcodertools.codegen.code_style_config import DEFAULT_WORKSPACE_DIR_PATH
+from atcodertools.codegen.code_style_config import CodeStyleConfig, DEFAULT_WORKSPACE_DIR_PATH
 from atcodertools.codegen.models.code_gen_args import CodeGenArgs
 from atcodertools.common.language import ALL_LANGUAGES, CPP
 from atcodertools.common.logging import logger
@@ -24,6 +24,7 @@ from atcodertools.fileutils.create_contest_file import create_examples, \
 from atcodertools.fmtprediction.models.format_prediction_result import FormatPredictionResult
 from atcodertools.fmtprediction.predict_format import NoPredictionResultError, \
     MultiplePredictionResultsError, predict_format
+from atcodertools.fmtprediction.record_layout import predict_records
 from atcodertools.tools import get_default_config_path
 from atcodertools.tools.models.metadata import Metadata
 from atcodertools.tools.utils import with_color
@@ -45,6 +46,22 @@ def output_splitter():
 
 def _message_on_execution(cwd: str, cmd: str):
     return "Executing the following command in `{}`: {}".format(cwd, cmd)
+
+
+def _predict_input(content, style: CodeStyleConfig) -> FormatPredictionResult:
+    try:
+        return predict_format(content)
+    except NoPredictionResultError:
+        # Custom generators and templates may interpret the ordinary Format
+        # sequence themselves, so only opt in via the built-in entry point.
+        lang = style.lang
+        if (lang.name in {"python", "nim", "cpp"}
+                and style.code_generator is lang.default_code_generator
+                and os.path.realpath(style.template_file) == os.path.realpath(lang.default_template_path)):
+            format_ = predict_records(content)
+            if format_ is not None:
+                return FormatPredictionResult(format_)
+        raise
 
 
 def prepare_procedure(atcoder_client: AtCoderClient,
@@ -119,7 +136,7 @@ def prepare_procedure(atcoder_client: AtCoderClient,
     constants = predict_constants(content.original_html)
 
     try:
-        prediction_result = predict_format(content)
+        prediction_result = _predict_input(content, config.code_style_config)
         emit_info(
             with_color("Format prediction succeeded", Fore.LIGHTGREEN_EX))
     except (NoPredictionResultError, MultiplePredictionResultsError) as e:
