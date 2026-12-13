@@ -12,6 +12,7 @@ from atcodertools.executils.run_program import ExecResult, ExecStatus
 from atcodertools.tools import tester
 from atcodertools.tools.tester import is_executable_file, TestSummary, build_details_str
 from atcodertools.tools.utils import with_color
+from atcodertools.common.judgetype import NormalJudge
 from atcodertools.common.language import ALL_LANGUAGES
 from atcodertools.tools.compiler import compile_main_and_judge_programs
 from tests import requires_compilers
@@ -19,6 +20,14 @@ from tests import requires_compilers
 RESOURCE_DIR = os.path.abspath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "./resources/test_tester/"))
+
+
+class TestNormalJudge(unittest.TestCase):
+    def test_accepts_carriage_return(self):
+        judge = NormalJudge()
+        for separator in ('\r', '\r\n'):
+            with self.subTest(separator=separator):
+                self.assertTrue(judge.verify(f'1{separator}2', '1 2'))
 
 
 class TestTester(unittest.TestCase):
@@ -140,6 +149,56 @@ class TestTester(unittest.TestCase):
                 'a.out', [('in_1.txt', 'out_1.txt')], 1))
 
     @patch('atcodertools.tools.tester.build_details_str', return_value='')
+    @patch('atcodertools.tools.tester.run_program')
+    def test_run_for_samples__atcoder_whitespace(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
+        for whitespace in (' ', '\t', '\n', ' \t\n'):
+            output = f'1{whitespace}2{whitespace}3'
+            with self.subTest(whitespace=whitespace):
+                run_program_mock.return_value = ExecResult(
+                    ExecStatus.NORMAL, output, '', 0)
+                io_mock = mock_open(read_data='1 2\n3')
+                with patch('atcodertools.tools.tester.open', io_mock):
+                    self.assertEqual(TestSummary(1, False), tester.run_for_samples(
+                        'a.out', [('in_1.txt', 'out_1.txt')], 1))
+
+    @patch('atcodertools.tools.tester.build_details_str', return_value='')
+    @patch('atcodertools.tools.tester.run_program')
+    def test_run_for_samples__extra_whitespace(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
+        for output in (
+            ' \t1 2\n3\n',
+            '1  \t2\n3\n',
+            '1 2\n\n3\n',
+            '1 2\n3\n \t\n',
+        ):
+            with self.subTest(output=output):
+                run_program_mock.return_value = ExecResult(
+                    ExecStatus.NORMAL, output, '', 0)
+                io_mock = mock_open(read_data='1 2\n3\n')
+                with patch('atcodertools.tools.tester.open', io_mock):
+                    self.assertEqual(TestSummary(1, False), tester.run_for_samples(
+                        'a.out', [('in_1.txt', 'out_1.txt')], 1))
+
+    @patch('atcodertools.tools.tester.build_details_str', return_value='')
+    @patch('atcodertools.tools.tester.run_program')
+    def test_run_for_samples__other_whitespace(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
+        for whitespace in '\v\f\u00a0\u3000':
+            cases = (
+                (f'1{whitespace}\n', '1\n', 0),
+                (f'1{whitespace}2', '1 2', 0),
+                # Matching tokens can contain this whitespace even when
+                # extra allowed whitespace surrounds one of the outputs.
+                (f'\t1{whitespace}2\n', f'1{whitespace}2', 1),
+            )
+            for output, expected, success_count in cases:
+                with self.subTest(output=output, expected=expected):
+                    run_program_mock.return_value = ExecResult(
+                        ExecStatus.NORMAL, output, '', 0)
+                    io_mock = mock_open(read_data=expected)
+                    with patch('atcodertools.tools.tester.open', io_mock):
+                        self.assertEqual(TestSummary(success_count, False), tester.run_for_samples(
+                            'a.out', [('in_1.txt', 'out_1.txt')], 1))
+
+    @patch('atcodertools.tools.tester.build_details_str', return_value='')
     @patch('atcodertools.tools.tester.run_program', return_value=ExecResult(ExecStatus.NORMAL, 'correct', '', 0))
     def test_run_for_samples__no_trailing_newline(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
         io_mock = mock_open(read_data='correct\n')
@@ -161,6 +220,15 @@ class TestTester(unittest.TestCase):
     @patch('atcodertools.tools.tester.run_program', return_value=ExecResult(ExecStatus.NORMAL, 'correct\nextra line', '', 0))
     def test_run_for_samples__extra_output_line_is_wrong(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
         io_mock = mock_open(read_data='correct\n')
+
+        with patch('atcodertools.tools.tester.open', io_mock):
+            self.assertEqual(TestSummary(0, False), tester.run_for_samples(
+                'a.out', [('in_1.txt', 'out_1.txt')], 1))
+
+    @patch('atcodertools.tools.tester.build_details_str', return_value='')
+    @patch('atcodertools.tools.tester.run_program', return_value=ExecResult(ExecStatus.NORMAL, '1 2', '', 0))
+    def test_run_for_samples__missing_output_token_is_wrong(self, run_program_mock: MagicMock, build_details_str_mock: MagicMock):
+        io_mock = mock_open(read_data='1 2 3')
 
         with patch('atcodertools.tools.tester.open', io_mock):
             self.assertEqual(TestSummary(0, False), tester.run_for_samples(

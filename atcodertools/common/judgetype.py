@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
+import re
 from abc import ABCMeta, abstractmethod
 from enum import Enum
+from itertools import zip_longest
 
 
 class JudgeType(Enum):
@@ -23,20 +25,6 @@ class NoJudgeTypeException(Exception):
     pass
 
 
-def _normalize_output(text: str):
-    """
-    Split text into lines for comparison.
-
-    Trailing whitespace of each line and trailing empty lines are
-    ignored so that the result matches AtCoder's judge behavior,
-    where e.g. "a b " and "a b" are both accepted.
-    """
-    lines = [line.rstrip() for line in text.split("\n")]
-    while lines and lines[-1] == "":
-        lines.pop()
-    return lines
-
-
 class Judge(metaclass=ABCMeta):
     @abstractmethod
     def verify(self, output, expected):
@@ -48,11 +36,28 @@ class Judge(metaclass=ABCMeta):
 
 
 class NormalJudge(Judge):
+    # AtCoder treats only space, tab, CR and LF as output separators.
+    _TOKEN_PATTERN = re.compile(r"[^ \t\r\n]+")
+
     def __init__(self):
         self.judge_type = JudgeType.Normal
 
     def verify(self, output, expected):
-        return _normalize_output(output) == _normalize_output(expected)
+        # Skip regex tokenization when the output matches exactly.
+        if output == expected:
+            return True
+
+        # Compare tokens lazily to avoid storing every token and stop at the
+        # first mismatch.
+        pattern = self._TOKEN_PATTERN
+        output_matches = pattern.finditer(output)
+        expected_matches = pattern.finditer(expected)
+        for output_match, expected_match in zip_longest(output_matches, expected_matches):
+            if output_match is None or expected_match is None:
+                return False
+            if output_match.group() != expected_match.group():
+                return False
+        return True
 
     def to_dict(self):
         return {
