@@ -19,11 +19,7 @@ RESOURCE_DIR = os.path.join(
 
 class TestConfig(unittest.TestCase):
     def setUp(self):
-        self.temp_dir = tempfile.mkdtemp()
-        self.test_data_controller = make_tst_data_controller(
-            tempfile.mkdtemp())
-        self.test_dir = self.test_data_controller.create_dir()
-        self.runner = FormatPredictionTestRunner(self.test_dir)
+        self.addCleanup(os.chdir, os.getcwd())
 
     def test_load_code_style_config(self):
         with open(os.path.join(RESOURCE_DIR, "with_indent_width.toml"), 'r') as f:
@@ -94,7 +90,10 @@ class TestConfig(unittest.TestCase):
         )
 
     def test_custom_codegen_toml(self):
-        response = self.runner.run('abc079-D')
+        with tempfile.TemporaryDirectory() as directory:
+            controller = make_tst_data_controller(directory)
+            runner = FormatPredictionTestRunner(controller.create_dir())
+            response = runner.run('abc079-D')
         template_file = os.path.join(
             RESOURCE_DIR,
             "test_custom_codegen_toml/template.nim")
