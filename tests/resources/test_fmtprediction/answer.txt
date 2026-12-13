@@ -3457,7 +3457,7 @@ arc001-B                                 OK                   [(Singular: A),(Si
 arc001-C                                 OK                   [(Parallel: c | 1 to 8)] [('c', <class 'str'>)]
 arc001-D                                 OK                   [(Singular: N),(Singular: start),(Singular: goal),(Parallel: l,r | 0 to N)] [('N', <class 'int'>), ('start', <class 'int'>), ('goal', <class 'int'>), ('l', <class 'int'>), ('r', <class 'int'>)]
 arc002-A                                 OK                   [(Singular: Y)] [('Y', <class 'int'>)]
-arc002-B                                 No result
+arc002-B                                 OK                   [(Singular: YSlashMSlashD)] [('YSlashMSlashD', <class 'str'>)]
 arc002-C                                 OK                   [(Singular: N),(Singular: c)] [('N', <class 'int'>), ('c', <class 'str'>)]
 arc002-D                                 OK                   [(Singular: H),(Singular: W),(Parallel: c | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('c', <class 'str'>)]
 arc003-A                                 OK                   [(Singular: N),(Singular: r)] [('N', <class 'int'>), ('r', <class 'str'>)]
@@ -3466,7 +3466,7 @@ arc003-C                                 OK                   [(Singular: N),(Si
 arc003-D                                 OK                   [(Singular: N),(Singular: M),(Singular: K),(Parallel: A,B | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('K', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
 arc004-A                                 OK                   [(Singular: N),(Parallel: x,y | 0 to N-1)] [('N', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>)]
 arc004-B                                 OK                   [(Singular: N),(Parallel: d | 0 to N-1)] [('N', <class 'int'>), ('d', <class 'int'>)]
-arc004-C                                 No result
+arc004-C                                 OK                   [(Singular: XSlashY)] [('XSlashY', <class 'str'>)]
 arc004-D                                 OK                   [(Singular: N),(Singular: M)] [('N', <class 'int'>), ('M', <class 'int'>)]
 arc005-A                                 OK                   [(Singular: N),(Parallel: w | 0 to N-1)] [('N', <class 'int'>), ('w', <class 'str'>)]
 arc005-B                                 OK                   [(Singular: x),(Singular: y),(Singular: W),(Parallel: c | 1 to 9)] [('x', <class 'int'>), ('y', <class 'int'>), ('W', <class 'str'>), ('c', <class 'str'>)]
@@ -5956,7 +5956,7 @@ language-test-ver1-A                     OK                   [(Singular: N),(Si
 language-test-ver1-B                     OK                   [(Singular: X),(Singular: s)] [('X', <class 'str'>), ('s', <class 'str'>)]
 language-test-ver1-C                     OK                   [(Parallel: b | 0 to 9),(Singular: N),(Parallel: a | 0 to N-1)] [('b', <class 'int'>), ('N', <class 'int'>), ('a', <class 'int'>)]
 language-test-ver1-D                     No result
-language-test-ver1-E                     No result
+language-test-ver1-E                     OK                   [(Singular: XSlashY)] [('XSlashY', <class 'str'>)]
 language-test-ver1-F                     OK                   [(Singular: N),(Parallel: x,y,t,r | 0 to N-1)] [('N', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>), ('t', <class 'int'>), ('r', <class 'int'>)]
 language-test-ver1-G                     OK                   [(Singular: H),(Singular: W),(Parallel: c | 0 to H-1)] [('H', <class 'int'>), ('W', <class 'int'>), ('c', <class 'str'>)]
 m-solutions2019-A                        OK                   [(Singular: N)] [('N', <class 'int'>)]

@@ -1,4 +1,5 @@
 import re
+from copy import copy
 from typing import Dict, List
 
 from atcodertools.client.models.problem_content import (
@@ -1207,7 +1208,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1236,36 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+def _single_slash_token_view(content: ProblemContent):
+    blocks = content.get_input_format_blocks()
+    if len(blocks) != 1:
+        return None
+    layout = blocks[0].strip()
+    if not re.fullmatch(r"[A-Za-z]+(?:/[A-Za-z]+)+", layout):
+        return None
+
+    # A slash can denote division in a statement. Only retain it as part
+    # of the input token if it is present in every sample.
+    sample_pattern = r"[0-9]+" + r"/[0-9]+" * layout.count("/")
+    samples = content.get_samples()
+    if not samples or not all(
+        re.fullmatch(sample_pattern, s.get_input().strip()) for s in samples
+    ):
+        return None
+
+    alternative = copy(content)
+    alternative.input_format_text = layout.replace("/", "Slash")
+    alternative.input_format_blocks = [alternative.input_format_text]
+    return alternative
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError:
+        alternative = _single_slash_token_view(content)
+        if alternative is None:
+            raise
+        return _predict_format(alternative)
