@@ -548,7 +548,7 @@ abc126-D                                 OK                   [(Singular: N),(Pa
 abc126-E                                 OK                   [(Singular: N),(Singular: M),(Parallel: X,Y,Z | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('X', <class 'int'>), ('Y', <class 'int'>), ('Z', <class 'int'>)]
 abc126-F                                 OK                   [(Singular: M),(Singular: K)] [('M', <class 'int'>), ('K', <class 'int'>)]
 abc127-A                                 OK                   [(Singular: A),(Singular: B)] [('A', <class 'int'>), ('B', <class 'int'>)]
-abc127-B                                 Multiple results
+abc127-B                                 OK                   [(Singular: r),(Singular: D),(Singular: x_2000)] [('r', <class 'int'>), ('D', <class 'int'>), ('x_2000', <class 'int'>)]
 abc127-C                                 OK                   [(Singular: N),(Singular: M),(Parallel: L,R | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>)]
 abc127-D                                 OK                   [(Singular: N),(Singular: M),(Parallel: A | 1 to N),(Parallel: B,C | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>)]
 abc127-E                                 OK                   [(Singular: N),(Singular: M),(Singular: K)] [('N', <class 'int'>), ('M', <class 'int'>), ('K', <class 'int'>)]
@@ -970,7 +970,7 @@ abc196-F                                 OK                   [(Singular: S),(Si
 abc197-A                                 OK                   [(Singular: S)] [('S', <class 'str'>)]
 abc197-B                                 OK                   [(Singular: H),(Singular: W),(Singular: X),(Singular: Y),(Parallel: S | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('X', <class 'int'>), ('Y', <class 'int'>), ('S', <class 'str'>)]
 abc197-C                                 OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>)]
-abc197-D                                 Multiple results
+abc197-D                                 OK                   [(Singular: N),(Singular: x_0),(Singular: y_0),(Singular: x_N_div_2),(Singular: y_N_div_2)] [('N', <class 'int'>), ('x_0', <class 'int'>), ('y_0', <class 'int'>), ('x_N_div_2', <class 'int'>), ('y_N_div_2', <class 'int'>)]
 abc197-E                                 OK                   [(Singular: N),(Parallel: X,C | 1 to N)] [('N', <class 'int'>), ('X', <class 'int'>), ('C', <class 'int'>)]
 abc197-F                                 OK                   [(Singular: N),(Singular: M),(Parallel: A,B,C | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'str'>)]
 abc198-A                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
@@ -3650,7 +3650,7 @@ arc050-A                                 OK                   [(Singular: C),(Si
 arc050-B                                 OK                   [(Singular: R),(Singular: B),(Singular: x),(Singular: y)] [('R', <class 'int'>), ('B', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>)]
 arc050-C                                 OK                   [(Singular: A),(Singular: B),(Singular: M)] [('A', <class 'int'>), ('B', <class 'int'>), ('M', <class 'int'>)]
 arc050-D                                 OK                   [(Singular: N),(Singular: S)] [('N', <class 'int'>), ('S', <class 'str'>)]
-arc051-A                                 No result
+arc051-A                                 OK                   [(Singular: x_1),(Singular: y_1),(Singular: r),(Singular: x_2),(Singular: y_2),(Singular: x_3),(Singular: y_3)] [('x_1', <class 'int'>), ('y_1', <class 'int'>), ('r', <class 'int'>), ('x_2', <class 'int'>), ('y_2', <class 'int'>), ('x_3', <class 'int'>), ('y_3', <class 'int'>)]
 arc051-B                                 OK                   [(Singular: K)] [('K', <class 'int'>)]
 arc051-C                                 OK                   [(Singular: N),(Singular: A),(Singular: B),(Parallel: a | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('a', <class 'int'>)]
 arc051-D                                 OK                   [(Singular: W),(Singular: H),(Parallel: a | 1 to W),(Parallel: b | 1 to H),(Singular: Q),(Parallel: A,B | 1 to Q)] [('W', <class 'int'>), ('H', <class 'int'>), ('a', <class 'int'>), ('b', <class 'int'>), ('Q', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
@@ -5102,7 +5102,7 @@ ddcc2017-qual-C                          OK                   [(Singular: N),(Si
 ddcc2017-qual-D                          OK                   [(Singular: H),(Singular: W),(Singular: A),(Singular: B),(Parallel: m | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('m', <class 'str'>)]
 ddcc2019-final-A                         OK                   [(Singular: N),(Singular: S)] [('N', <class 'int'>), ('S', <class 'str'>)]
 ddcc2019-final-B                         OK                   [(Singular: N),(Singular: K),(Singular: R)] [('N', <class 'int'>), ('K', <class 'int'>), ('R', <class 'int'>)]
-ddcc2019-final-C                         No result
+ddcc2019-final-C                         OK                   [(Singular: X),(Singular: Y),(Singular: R),(Singular: S_X),(Singular: S_Y),(Singular: K)] [('X', <class 'float'>), ('Y', <class 'float'>), ('R', <class 'float'>), ('S_X', <class 'float'>), ('S_Y', <class 'float'>), ('K', <class 'int'>)]
 ddcc2019-final-D                         OK                   [(Singular: S),(Singular: Q),(Parallel: L,R | 1 to Q)] [('S', <class 'str'>), ('Q', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>)]
 ddcc2019-final-E                         OK                   [(Singular: Q),(Parallel: p | 1 to Q)] [('Q', <class 'int'>), ('p', <class 'int'>)]
 ddcc2019-machine-A                       No result
@@ -6791,7 +6791,7 @@ qupc2014-A                               No result
 qupc2014-B                               OK                   [(Singular: N)] [('N', <class 'int'>)]
 qupc2014-C                               OK                   [(Singular: N),(Singular: M),(Singular: Q),(Parallel: s | 1 to N),(Parallel: q | 1 to Q)] [('N', <class 'int'>), ('M', <class 'int'>), ('Q', <class 'int'>), ('s', <class 'str'>), ('q', <class 'str'>)]
 qupc2014-D                               OK                   [(Singular: N),(Singular: M),(Singular: K),(Singular: S),(Singular: G),(Parallel: a,b,d | 0 to M-1),(Parallel: x,f | 0 to K-1)] [('N', <class 'int'>), ('M', <class 'int'>), ('K', <class 'int'>), ('S', <class 'int'>), ('G', <class 'int'>), ('a', <class 'int'>), ('b', <class 'int'>), ('d', <class 'int'>), ('x', <class 'int'>), ('f', <class 'int'>)]
-qupc2014-E                               No result
+qupc2014-E                               OK                   [(Singular: x_0),(Singular: y_0),(Singular: v_x),(Singular: v_y),(Singular: v_h)] [('x_0', <class 'int'>), ('y_0', <class 'int'>), ('v_x', <class 'int'>), ('v_y', <class 'int'>), ('v_h', <class 'int'>)]
 qupc2014-F                               OK                   [(Singular: N),(Singular: T),(Singular: M),(Parallel: D | 0 to N-1)] [('N', <class 'int'>), ('T', <class 'int'>), ('M', <class 'int'>), ('D', <class 'int'>)]
 qupc2014-G                               OK                   [(Singular: N),(Singular: M),(Parallel: Cx,Cy,Cr | 0 to N-1),(Parallel: Bx,By,Bw,Bh | 0 to M-1)] [('N', <class 'int'>), ('M', <class 'int'>), ('Cx', <class 'int'>), ('Cy', <class 'int'>), ('Cr', <class 'int'>), ('Bx', <class 'int'>), ('By', <class 'int'>), ('Bw', <class 'int'>), ('Bh', <class 'int'>)]
 qupc2014-H                               OK                   [(Singular: N),(Singular: M),(Singular: P),(Singular: G),(Parallel: L | 0 to G-1),(Parallel: from,to,cap | 0 to N-1)] [('N', <class 'int'>), ('M', <class 'int'>), ('P', <class 'int'>), ('G', <class 'int'>), ('L', <class 'int'>), ('from', <class 'int'>), ('to', <class 'int'>), ('cap', <class 'int'>)]
