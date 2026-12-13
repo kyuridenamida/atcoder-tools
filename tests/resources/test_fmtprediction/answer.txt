@@ -811,7 +811,7 @@ abc170-C                                 OK                   [(Singular: X),(Si
 abc170-D                                 OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>)]
 abc170-E                                 OK                   [(Singular: N),(Singular: Q),(Parallel: A,B | 1 to N),(Parallel: C,D | 1 to Q)] [('N', <class 'int'>), ('Q', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>), ('D', <class 'int'>)]
 abc170-F                                 OK                   [(Singular: H),(Singular: W),(Singular: K),(Parallel: x,y | 1 to 2),(Parallel: c | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('K', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>), ('c', <class 'str'>)]
-abc171-A                                 No result
+abc171-A                                 OK                   [(Singular: alpha)] [('alpha', <class 'str'>)]
 abc171-B                                 OK                   [(Singular: N),(Singular: K),(Parallel: p | 1 to N)] [('N', <class 'int'>), ('K', <class 'int'>), ('p', <class 'int'>)]
 abc171-C                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
 abc171-D                                 OK                   [(Singular: N),(Parallel: A | 1 to N),(Singular: Q),(Parallel: B,C | 1 to Q)] [('N', <class 'int'>), ('A', <class 'int'>), ('Q', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>)]
@@ -2046,7 +2046,7 @@ abc339-C                                 OK                   [(Singular: N),(Pa
 abc339-D                                 OK                   [(Singular: N),(Parallel: S | 1 to N)] [('N', <class 'int'>), ('S', <class 'str'>)]
 abc339-E                                 OK                   [(Singular: N),(Singular: D),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('D', <class 'int'>), ('A', <class 'int'>)]
 abc339-F                                 OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'str'>)]
-abc339-G                                 No result
+abc339-G                                 OK                   [(Singular: N),(Parallel: A | 1 to N),(Singular: Q),(Parallel: alpha,beta,gamma | 1 to Q)] [('N', <class 'int'>), ('A', <class 'int'>), ('Q', <class 'int'>), ('alpha', <class 'int'>), ('beta', <class 'int'>), ('gamma', <class 'int'>)]
 abc340-A                                 OK                   [(Singular: A),(Singular: B),(Singular: D)] [('A', <class 'int'>), ('B', <class 'int'>), ('D', <class 'int'>)]
 abc340-B                                 No result
 abc340-C                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
@@ -5981,8 +5981,8 @@ masters2026-qual-A                       No result
 maximum-cup-2013-A                       No result
 maximum-cup-2013-C                       OK                   [(Singular: N),(Singular: NX),(Singular: NY),(Singular: QX),(Singular: QY),(Parallel: WAX,WAY,WBX,WBY | 1 to N-1)] [('N', <class 'int'>), ('NX', <class 'int'>), ('NY', <class 'int'>), ('QX', <class 'int'>), ('QY', <class 'int'>), ('WAX', <class 'int'>), ('WAY', <class 'int'>), ('WBX', <class 'int'>), ('WBY', <class 'int'>)]
 maximum-cup-2013-D                       OK                   [(Singular: N),(Singular: EX),(Singular: EY),(Singular: SX),(Singular: SY),(Parallel: GX,GY | 1 to N)] [('N', <class 'int'>), ('EX', <class 'int'>), ('EY', <class 'int'>), ('SX', <class 'int'>), ('SY', <class 'int'>), ('GX', <class 'int'>), ('GY', <class 'int'>)]
-maximum-cup-2013-E                       No result
-maximum-cup-2013-F                       No result
+maximum-cup-2013-E                       OK                   [(Singular: N),(Singular: T),(Parallel: cardName,rarity,rate | 1 to N)] [('N', <class 'int'>), ('T', <class 'int'>), ('cardName', <class 'str'>), ('rarity', <class 'str'>), ('rate', <class 'int'>)]
+maximum-cup-2013-F                       OK                   [(Singular: N),(Singular: M),(Parallel: KNIGHTNAME,KX,KY | 1 to N),(Parallel: MAGENAME,MAGIC,MX,MY | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('KNIGHTNAME', <class 'str'>), ('KX', <class 'int'>), ('KY', <class 'int'>), ('MAGENAME', <class 'str'>), ('MAGIC', <class 'int'>), ('MX', <class 'int'>), ('MY', <class 'int'>)]
 maximum-cup-2013-H                       OK                   [(Singular: n),(Singular: m),(Parallel: p,c,l,r | 1 to m)] [('n', <class 'int'>), ('m', <class 'int'>), ('p', <class 'int'>), ('c', <class 'str'>), ('l', <class 'int'>), ('r', <class 'int'>)]
 maximum-cup-2013-I                       No result
 maximum-cup-2013-J                       No result
