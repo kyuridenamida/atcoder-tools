@@ -26,6 +26,8 @@ def solve({{ formal_arguments }}):
 def main():
     {% if prediction_success %}
     def iterate_tokens():
+        # Input variables are assigned in the enclosing main().
+        import sys
         for line in sys.stdin:
             for word in line.split():
                 yield word
