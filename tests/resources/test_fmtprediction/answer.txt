@@ -1759,7 +1759,7 @@ abc299-F                                 OK                   [(Singular: S)] [(
 abc299-G                                 OK                   [(Singular: N),(Singular: M),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>)]
 abc300-A                                 OK                   [(Singular: N),(Singular: A),(Singular: B),(Parallel: C | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>)]
 abc300-B                                 OK                   [(Singular: H),(Singular: W),(Parallel: A | 1 to H),(Parallel: B | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('A', <class 'str'>), ('B', <class 'str'>)]
-abc300-C                                 No result
+abc300-C                                 OK                   [(Singular: H),(Singular: W),(Parallel: C | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('C', <class 'str'>)]
 abc300-D                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
 abc300-E                                 OK                   [(Singular: N)] [('N', <class 'int'>)]
 abc300-Ex                                OK                   [(Singular: K),(Singular: N)] [('K', <class 'int'>), ('N', <class 'int'>)]
@@ -7239,7 +7239,7 @@ ttpc2024_1-G                             OK                   [(Singular: N),(Pa
 ttpc2024_1-H                             OK                   [(Singular: N),(Parallel: x,y | 1 to N)] [('N', <class 'int'>), ('x', <class 'int'>), ('y', <class 'int'>)]
 ttpc2024_1-J                             OK                   [(Singular: H),(Singular: W)] [('H', <class 'int'>), ('W', <class 'int'>)]
 ttpc2024_1-K                             OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Parallel: A | 1 to N)]] [('T', <class 'int'>)]
-ttpc2024_1-L                             No result
+ttpc2024_1-L                             OK                   [(Singular: L),(Singular: B),(Parallel: P | 0 to L-1),(TwoDimensional: V)] [('L', <class 'int'>), ('B', <class 'int'>), ('P', <class 'int'>), ('V', <class 'int'>)]
 ttpc2024_1-M                             OK                   [(Singular: N),(Parallel: A | 1 to N),(Singular: Q),(Parallel: l,r | 1 to Q)] [('N', <class 'int'>), ('A', <class 'int'>), ('Q', <class 'int'>), ('l', <class 'int'>), ('r', <class 'int'>)]
 ttpc2024_2-A                             OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Singular: M),(Parallel: u,v | 1 to M)]] [('T', <class 'int'>)]
 ttpc2024_2-B                             OK                   [(Singular: N),(Parallel: S | 1 to N)] [('N', <class 'int'>), ('S', <class 'int'>)]
@@ -7251,7 +7251,7 @@ ttpc2024_2-G                             OK                   [(Singular: N),(Pa
 ttpc2024_2-H                             OK                   [(Singular: N),(Singular: S),(Parallel: A | 1 to N),(Parallel: x | 1 to 4)] [('N', <class 'int'>), ('S', <class 'str'>), ('A', <class 'int'>), ('x', <class 'int'>)]
 ttpc2024_2-J                             OK                   [(Singular: H),(Singular: W)] [('H', <class 'int'>), ('W', <class 'int'>)]
 ttpc2024_2-K                             OK                   [(Singular: N),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('A', <class 'int'>)]
-ttpc2024_2-L                             No result
+ttpc2024_2-L                             OK                   [(Singular: L),(Singular: B),(Parallel: P | 0 to L-1),(TwoDimensional: V)] [('L', <class 'int'>), ('B', <class 'int'>), ('P', <class 'int'>), ('V', <class 'int'>)]
 ttpc2024_2-M                             OK                   [(Singular: N),(Singular: M)] [('N', <class 'int'>), ('M', <class 'int'>)]
 ttpc2024_2-N                             OK                   [(Singular: N),(Parallel: u,v | 1 to N-1)] [('N', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>)]
 ttpc2024_2-O                             OK                   [(Singular: M),(Parallel: a | 1 to M)] [('M', <class 'int'>), ('a', <class 'int'>)]
