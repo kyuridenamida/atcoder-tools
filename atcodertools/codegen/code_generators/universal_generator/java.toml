@@ -45,8 +45,8 @@ seq = "{type} {name}[];"
 
 # 確保
 [allocate]
-seq = "{name} = new {type}[{length}];"
-2d_seq = "{name} = new {type}[{length_i}][{length_j}];"
+seq = "{name} = new {type}[(int)({length})];"
+2d_seq = "{name} = new {type}[(int)({length_i})][(int)({length_j})];"
 
 # 宣言と確保
 [declare_and_allocate]
