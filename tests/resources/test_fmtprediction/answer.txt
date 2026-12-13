@@ -2616,7 +2616,7 @@ abc420-G                                 OK                   [(Singular: X)] [(
 abc421-A                                 OK                   [(Singular: N),(Parallel: S | 1 to N),(Singular: X),(Singular: Y)] [('N', <class 'int'>), ('S', <class 'str'>), ('X', <class 'int'>), ('Y', <class 'str'>)]
 abc421-B                                 OK                   [(Singular: X),(Singular: Y)] [('X', <class 'int'>), ('Y', <class 'int'>)]
 abc421-C                                 OK                   [(Singular: N),(Singular: S)] [('N', <class 'int'>), ('S', <class 'str'>)]
-abc421-D                                 No result
+abc421-D                                 OK                   [(Singular: R_t),(Singular: C_t),(Singular: R_a),(Singular: C_a),(Singular: N),(Singular: M),(Singular: L),(Parallel: SPrime,A | 1 to M),(Parallel: TPrime,B | 1 to L)] [('R_t', <class 'int'>), ('C_t', <class 'int'>), ('R_a', <class 'int'>), ('C_a', <class 'int'>), ('N', <class 'int'>), ('M', <class 'int'>), ('L', <class 'int'>), ('SPrime', <class 'str'>), ('A', <class 'int'>), ('TPrime', <class 'str'>), ('B', <class 'int'>)]
 abc421-E                                 OK                   [(Parallel: A | 1 to 6)] [('A', <class 'int'>)]
 abc421-F                                 No result
 abc421-G                                 OK                   [(Singular: N),(Singular: M),(Parallel: A | 1 to N),(Parallel: L,R | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('A', <class 'int'>), ('L', <class 'int'>), ('R', <class 'int'>)]
@@ -3260,7 +3260,7 @@ agc053-E                                 OK                   [(Singular: N),(Pa
 agc053-F                                 OK                   [(Singular: N),(Singular: K)] [('N', <class 'int'>), ('K', <class 'int'>)]
 agc054-A                                 OK                   [(Singular: N),(Singular: S)] [('N', <class 'int'>), ('S', <class 'str'>)]
 agc054-B                                 OK                   [(Singular: N),(Parallel: W | 1 to N)] [('N', <class 'int'>), ('W', <class 'int'>)]
-agc054-C                                 No result
+agc054-C                                 OK                   [(Singular: N),(Singular: K),(Parallel: PPrime | 1 to N)] [('N', <class 'int'>), ('K', <class 'int'>), ('PPrime', <class 'int'>)]
 agc054-D                                 OK                   [(Singular: S)] [('S', <class 'str'>)]
 agc054-E                                 OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Singular: A)]] [('T', <class 'int'>)]
 agc054-F                                 OK                   [(Singular: N),(Parallel: A | 1 to N),(Parallel: B | 1 to N-1)] [('N', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>)]
@@ -5779,7 +5779,7 @@ jsc2025-final-A                          OK                   [(Singular: N),(Si
 jsc2025-final-B                          OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: X),(Singular: Y),(TwoDimensional: A)]] [('T', <class 'int'>)]
 jsc2025-final-C                          OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Singular: M),(Singular: P),(Parallel: Y | 1 to N)]] [('T', <class 'int'>)]
 jsc2025-final-D                          OK                   [(Singular: P)] [('P', <class 'int'>)]
-jsc2025-final-E                          No result
+jsc2025-final-E                          OK                   [(Singular: N),(Singular: Q),(Parallel: A,P | 1 to N),(Parallel: B | 1 to N),(Parallel: XPrime,YPrime | 1 to Q)] [('N', <class 'int'>), ('Q', <class 'int'>), ('A', <class 'int'>), ('P', <class 'int'>), ('B', <class 'int'>), ('XPrime', <class 'int'>), ('YPrime', <class 'int'>)]
 jsc2025-final-F                          OK                   [(Singular: N),(Singular: A),(Singular: B),(Singular: C)] [('N', <class 'int'>), ('A', <class 'int'>), ('B', <class 'int'>), ('C', <class 'int'>)]
 jsc2025advance-final-A                   OK                   [(Singular: S)] [('S', <class 'str'>)]
 jsc2025advance-final-B                   OK                   [(Singular: H),(Singular: W),(Parallel: S | 1 to H)] [('H', <class 'int'>), ('W', <class 'int'>), ('S', <class 'str'>)]
@@ -6928,7 +6928,7 @@ stpc2025_1-I                             OK                   [(Singular: N),(Pa
 stpc2025_1-J                             OK                   [(Singular: N),(Singular: M),(Parallel: S | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('S', <class 'int'>)]
 stpc2025_1-K                             No result
 stpc2025_1-L                             OK                   [RepeatedCase: prefix=[(Singular: T)], count=T, case=[(Singular: N),(Parallel: x,y,c | 1 to N)]] [('T', <class 'int'>)]
-stpc2025_1-M                             No result
+stpc2025_1-M                             OK                   [(Singular: N),(Singular: M),(Singular: Q),(Parallel: A | 0 to M-1),(Parallel: tPrime,LPrime,RPrime,PPrime | 1 to Q)] [('N', <class 'int'>), ('M', <class 'int'>), ('Q', <class 'int'>), ('A', <class 'int'>), ('tPrime', <class 'int'>), ('LPrime', <class 'int'>), ('RPrime', <class 'int'>), ('PPrime', <class 'int'>)]
 stpc2025_2-A                             OK                   [RepeatedCase: prefix=[(Singular: Q)], count=Q, case=[(Singular: N),(Singular: K)]] [('Q', <class 'int'>)]
 stpc2025_2-B                             OK                   [(Singular: N),(Singular: K),(Parallel: A | 1 to N)] [('N', <class 'int'>), ('K', <class 'int'>), ('A', <class 'int'>)]
 stpc2025_2-C                             OK                   [(Singular: N),(Singular: X),(Singular: Y),(Singular: K),(Singular: M)] [('N', <class 'int'>), ('X', <class 'int'>), ('Y', <class 'int'>), ('K', <class 'int'>), ('M', <class 'int'>)]
