@@ -304,7 +304,11 @@ class TestCodeGenerator(unittest.TestCase):
             exec_result = run_program(
                 exec_file, input_file, 2, exec_args, self.temp_dir)
         finally:
-            self._clean_up(lang)
+            try:
+                self._clean_up(lang)
+            except FileNotFoundError:
+                # A failed compiler may not have produced an executable.
+                pass
 
         print("== stdout ==")
         print(exec_result.output)
