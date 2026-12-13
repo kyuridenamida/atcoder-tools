@@ -2479,7 +2479,7 @@ abc401-C                                 OK                   [(Singular: N),(Si
 abc401-D                                 OK                   [(Singular: N),(Singular: K),(Singular: S)] [('N', <class 'int'>), ('K', <class 'int'>), ('S', <class 'str'>)]
 abc401-E                                 OK                   [(Singular: N),(Singular: M),(Parallel: u,v | 1 to M)] [('N', <class 'int'>), ('M', <class 'int'>), ('u', <class 'int'>), ('v', <class 'int'>)]
 abc401-F                                 No result
-abc401-G                                 No result
+abc401-G                                 OK                   [(Singular: N),(Parallel: sx,sy | 1 to N),(Parallel: gx,gy | 1 to N)] [('N', <class 'int'>), ('sx', <class 'int'>), ('sy', <class 'int'>), ('gx', <class 'int'>), ('gy', <class 'int'>)]
 abc402-A                                 OK                   [(Singular: S)] [('S', <class 'str'>)]
 abc402-B                                 No result
 abc402-C                                 No result

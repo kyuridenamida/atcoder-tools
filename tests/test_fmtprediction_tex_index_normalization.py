@@ -63,6 +63,21 @@ def test_preserves_plain_command_like_identifiers():
     )
 
 
+def test_normalizes_italic_identifier_before_spaced_index():
+    assert _normalize_layout_tex_commands(r"\mathit{sx} _ 1") == "sx_1"
+
+
+def test_preserves_italic_expressions_and_placeholders():
+    text = r"\mathit{x+y} \mathit{query}_Q \\mathit{N}"
+    assert _normalize_layout_tex_commands(text) == text
+
+
+def test_predicts_an_array_with_italic_identifiers():
+    text = "N\n" + r"\mathit{sx} _ 1 \ldots \mathit{sx} _ N"
+    result = predict_format(_content(text))
+    assert str(result.format) == "[(Singular: N),(Parallel: sx | 1 to N)]"
+
+
 def test_end_to_end_prediction_uses_normalized_view():
     decorated = (
         "N\n"

@@ -100,6 +100,10 @@ _BRACED_LAYOUT_STYLE_PATTERN = re.compile(
     re.VERBOSE,
 )
 
+_MATHIT_IDENTIFIER_PATTERN = re.compile(
+    r"(?<!\\)\\mathit\s*\{\s*(?P<body>[A-Za-z][A-Za-z0-9_]*)\s*\}"
+)
+
 _RESERVED_PLACEHOLDER_PATTERN = re.compile(
     r"^(?:query|operation|op|case|test|testcase)$",
     re.IGNORECASE,
@@ -163,7 +167,7 @@ def _unwrap_layout_style_commands(
 
         return body
 
-    current = input_format_text
+    current = _MATHIT_IDENTIFIER_PATTERN.sub(replace, input_format_text)
 
     for _ in range(8):
         updated = _BRACED_LAYOUT_STYLE_PATTERN.sub(
