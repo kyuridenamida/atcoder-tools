@@ -1,4 +1,5 @@
 import re
+from copy import copy
 from typing import Dict, List
 
 from atcodertools.client.models.problem_content import (
@@ -1207,7 +1208,7 @@ def predict_multi_case_format(
     return valid_predictions[0]
 
 
-def predict_format(
+def _predict_format(
     content: ProblemContent,
 ) -> FormatPredictionResult:
     samples = content.get_samples()
@@ -1235,3 +1236,41 @@ def predict_format(
             multi_case.var_to_type,
         )
     )
+
+
+def _expand_index_products(layout: str) -> str:
+    header, newline, body = layout.strip().partition("\n")
+    names = {word for word in header.split() if word.isalpha()}
+    if not names or not newline:
+        return layout
+    # Leave an explicitly declared scalar alone, even if its name can be
+    # split into two variables from the header.
+    subscript = re.compile(r"_\{([A-Za-z]+)([+-][0-9]+)?\}")
+    standalone = set(subscript.sub("", body).split()) | names
+
+    def expand(match):
+        name, offset = match.groups()
+        if name in standalone:
+            return match[0]
+        factors = [(name[:i], name[i:]) for i in range(1, len(name))
+                   if name[:i] in names and name[i:] in names]
+        if len(factors) != 1:
+            return match[0]
+        return "_{" + "*".join(factors[0]) + (offset or "") + "}"
+
+    expanded = subscript.sub(expand, body)
+    return layout if expanded == body else header + newline + expanded + "\n"
+
+
+def predict_format(content: ProblemContent) -> FormatPredictionResult:
+    try:
+        return _predict_format(content)
+    except NoPredictionResultError:
+        blocks = content.get_input_format_blocks()
+        expanded = [_expand_index_products(block) for block in blocks]
+        if expanded == blocks:
+            raise
+        alternative = copy(content)
+        alternative.input_format_text = "\n".join(expanded)
+        alternative.input_format_blocks = expanded
+        return _predict_format(alternative)
