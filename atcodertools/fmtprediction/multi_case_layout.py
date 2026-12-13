@@ -162,6 +162,41 @@ def _extract_wrapper_prefix(
     return count_var + "\n"
 
 
+def _extract_decorated_wrapper_prefix(text: str) -> Optional[str]:
+    lines = _nonempty_lines(text)
+    if len(lines) not in (4, 5):
+        return None
+
+    count = _simple_variable_name(lines[0])
+    if count is None or not count.isalpha():
+        return None
+
+    ellipsis = re.sub(r"^[\u200b\ufeff]+", "", lines[-2])
+    ellipsis = re.sub(r"^\\hspace\*?\{[0-9.]+[a-z]+\}\s*", "", ellipsis)
+    if not re.fullmatch(r"\\(?:[vlcd]?dots)|\.{3}|⋮|︙|…", ellipsis):
+        return None
+
+    references = []
+    for line in lines[1:-2] + lines[-1:]:
+        # A style command or spacing around the subscript is presentation.
+        # Keep other internal spaces so a phrase cannot become a case label.
+        line = re.sub(r"^\\rm\s+", "", line)
+        line = re.sub(r"^\\textrm\{", r"\\mathrm{", line)
+        line = re.sub(r"\s*_\s*", "_", line)
+        if len(line.split()) != 1:
+            return None
+        parsed = _parse_indexed_variable(line)
+        if parsed is None or parsed[0].lower() not in {"case", "test", "testcase"}:
+            return None
+        references.append((parsed[0].lower(), parsed[1]))
+
+    indices = ["1", count] if len(lines) == 4 else ["1", "2", count]
+    label = references[0][0]
+    if references == [(label, index) for index in indices]:
+        return count + "\n"
+    return None
+
+
 def _parse_indexed_row(
     line: str,
 ) -> Optional[Tuple[List[str], str]]:
@@ -403,6 +438,10 @@ def candidate_layouts(
                 blocks[0]
             )
         )
+
+        # Existing generators do not consistently render powers in bounds.
+        if wrapper_prefix is None and "^" not in blocks[1]:
+            wrapper_prefix = _extract_decorated_wrapper_prefix(blocks[0])
 
         if wrapper_prefix is not None:
             yield (
