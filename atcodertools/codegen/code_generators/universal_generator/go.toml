@@ -45,12 +45,12 @@ seq = "var {name} []{type}"
 # 確保
 [allocate]
 seq = "{name} = make([]{type}, {length})"
-2d_seq = "{name} = make([][]{type}, {length_i})\nfor i := int64(0); i < {length_i}; i++ {{\n\t{name}[i] = make([]{type}, {length_j})\n}}"
+2d_seq = "{name} = make([][]{type}, {length_i})\nfor {index_i} := int64(0); {index_i} < {length_i}; {index_i}++ {{\n\t{name}[{index_i}] = make([]{type}, {length_j})\n}}"
 
 # 宣言と確保
 [declare_and_allocate]
 seq = "{name} := make([]{type}, {length})"
-2d_seq = "{name} := make([][]{type}, {length_i})\nfor i := int64(0); i < {length_i}; i++ {{\n\t{name}[i] = make([]{type}, {length_j})\n}}"
+2d_seq = "{name} := make([][]{type}, {length_i})\nfor {index_i} := int64(0); {index_i} < {length_i}; {index_i}++ {{\n\t{name}[{index_i}] = make([]{type}, {length_j})\n}}"
 
 # 入力
 [input]

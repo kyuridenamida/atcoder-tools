@@ -41,6 +41,21 @@ class UniversalCodeGenerator():
         self.info["index"].setdefault("i", "i")
         self.info["index"].setdefault("j", "j")
         self.info["index"].setdefault("k", "k")
+        variables = [] if format_ is None else list(format_.all_vars())
+        if isinstance(format_, RepeatedCaseFormat):
+            variables += format_.case_format.all_vars()
+        used_names = {variable.name.replace(
+            '_', '').casefold() for variable in variables}
+        for ordinal, axis in enumerate(('i', 'j', 'k'), 1):
+            candidate = self.info['index'][axis]
+            if candidate.replace('_', '').casefold() in used_names:
+                stem = 'atcoderIndex' + str(ordinal)
+                candidate, number = stem, 1
+                while candidate.replace('_', '').casefold() in used_names:
+                    number += 1
+                    candidate = stem + str(number)
+            self.info['index'][axis] = candidate
+            used_names.add(candidate.replace('_', '').casefold())
         self._prefix_format = format_
         self._solve_format = format_
         self._case_count_var = None
@@ -255,6 +270,9 @@ class UniversalCodeGenerator():
             "name": var.name,
             "type": self._convert_type(var.type),
             "default": self._default_val(var.type),
+            "index_i": self.info["index"]["i"],
+            "index_j": self.info["index"]["j"],
+            "index_k": self.info["index"]["k"],
         }
 
         if "input_func" in self.info:
