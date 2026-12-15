@@ -1,5 +1,6 @@
 import os
 import re
+import tempfile
 import time
 import warnings
 from http.cookiejar import LWPCookieJar
@@ -34,11 +35,30 @@ default_cookie_path = get_cache_file_path('cookie.txt')
 
 
 def save_cookie(session: requests.Session, cookie_path: Optional[str] = None):
-    cookie_path = cookie_path or default_cookie_path
-    os.makedirs(os.path.dirname(cookie_path), exist_ok=True)
-    session.cookies.save()
+    cookie_path = cookie_path or getattr(
+        session.cookies, 'filename', None) or default_cookie_path
+    cookie_dir = os.path.dirname(cookie_path) or '.'
+    os.makedirs(cookie_dir, exist_ok=True)
+    # The cache is rewritten on every login, so write a private temporary file and replace the
+    # cache with it. The cache is then never left half-written nor readable by others.
+    fd, tmp_path = tempfile.mkstemp(dir=cookie_dir, prefix='.cookie-')
+    try:
+        os.close(fd)
+        session.cookies.save(filename=tmp_path)
+        os.chmod(tmp_path, 0o600)
+        os.replace(tmp_path, cookie_path)
+    except BaseException:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
     logger.info("Saved session into {}".format(os.path.abspath(cookie_path)))
-    os.chmod(cookie_path, 0o600)
+
+
+def has_persistable_session(cookies) -> bool:
+    """Return True if `cookies` has a REVEL_SESSION cookie that can be saved and used later."""
+    return any(cookie.name == 'REVEL_SESSION' and cookie.value
+               and cookie.expires is not None and not cookie.discard and not cookie.is_expired()
+               for cookie in cookies)
 
 
 def load_cookie_to(session: requests.Session, cookie_path: Optional[str] = None):
@@ -144,6 +164,15 @@ class AtCoderClient(metaclass=Singleton):
                         "Successfully Logged in using the previous session cache.")
                     logger.info(
                         "If you'd like to invalidate the cache, delete {}.".format(default_cookie_path))
+                    # AtCoder renews REVEL_SESSION (valid for 180 days) in every response. Save the
+                    # renewed one so that the cache does not expire while it is used. Keep the
+                    # cache as it is if the response did not leave a usable cookie.
+                    if save_session_cache and has_persistable_session(self._session.cookies):
+                        try:
+                            save_cookie(self._session)
+                        except OSError as e:
+                            logger.warning(
+                                "Failed to update the session cache: {}".format(e))
                     return
                 else:
                     logger.warn(
