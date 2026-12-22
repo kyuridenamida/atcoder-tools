@@ -52,6 +52,44 @@ def load_cookie_to(session: requests.Session, cookie_path: Optional[str] = None)
     return False
 
 
+# AtCoder's REVEL_SESSION cookie is valid for 180 days. Warn the user this many days before
+# the cached one expires so that they can replace it before login suddenly stops working.
+SESSION_EXPIRY_WARNING_DAYS = 30
+_SECONDS_PER_DAY = 24 * 60 * 60
+
+
+def get_session_expiry(cookies) -> Optional[int]:
+    """Return the expiry (UNIX time) of the REVEL_SESSION cookie in `cookies`, or None if unknown.
+
+    If there are several of them, the earliest one is returned so that the warning is not missed."""
+    expiries = [cookie.expires for cookie in cookies
+                if cookie.name == 'REVEL_SESSION' and cookie.expires is not None]
+    return min(expiries) if expiries else None
+
+
+def make_session_expiry_warning(expires: Optional[int], cookie_path: str,
+                                now: Optional[float] = None) -> Optional[str]:
+    """Return a warning message if the session expires within SESSION_EXPIRY_WARNING_DAYS, else None."""
+    if expires is None:
+        return None
+    if now is None:
+        now = time.time()
+    remaining_seconds = expires - now
+    if remaining_seconds > SESSION_EXPIRY_WARNING_DAYS * _SECONDS_PER_DAY:
+        return None
+    remaining_days = max(0, int(remaining_seconds // _SECONDS_PER_DAY))
+    expiry_str = time.strftime('%Y-%m-%d %H:%M %z', time.localtime(expires))
+    path = os.path.abspath(cookie_path)
+    return (
+        "The cached AtCoder session (REVEL_SESSION cookie) will expire in {days} day(s), at {expiry}. "
+        "To renew it, log in to AtCoder in your browser, delete {path}, "
+        "and run the command again to enter a new REVEL_SESSION cookie.\n"
+        "保存されているAtCoderのセッション(REVEL_SESSIONクッキー)はあと{days}日({expiry})で期限切れになります。"
+        "更新するには、ブラウザでAtCoderにログインし、{path} を削除してからコマンドを再実行し、"
+        "新しいREVEL_SESSIONクッキーを入力してください。"
+    ).format(days=remaining_days, expiry=expiry_str, path=path)
+
+
 class Singleton(type):
     _instances = {}
 
@@ -139,11 +177,19 @@ class AtCoderClient(metaclass=Singleton):
         if use_local_session_cache:
             session_cache_exists = load_cookie_to(self._session)
             if session_cache_exists:
+                # Read the expiry before any request: AtCoder's response replaces the cookie in
+                # memory with a renewed one, but the cache file keeps the old expiry.
+                cached_session_expiry = get_session_expiry(
+                    self._session.cookies)
                 if self.check_logging_in():
                     logger.info(
                         "Successfully Logged in using the previous session cache.")
                     logger.info(
                         "If you'd like to invalidate the cache, delete {}.".format(default_cookie_path))
+                    expiry_warning = make_session_expiry_warning(
+                        cached_session_expiry, default_cookie_path)
+                    if expiry_warning is not None:
+                        logger.warning(expiry_warning)
                     return
                 else:
                     logger.warn(
